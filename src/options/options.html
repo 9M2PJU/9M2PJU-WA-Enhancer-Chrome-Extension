@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WaEnhancer Web settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <h1>WaEnhancer Web</h1>
+          <p id="version">Feature port for WhatsApp Web</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="save-state" class="save-state">All changes saved</span>
+        <button id="save" class="primary">Save</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="side" id="side">
+        <button class="nav active" data-target="appearance">Appearance</button>
+        <button class="nav" data-target="timestamps">Timestamps</button>
+        <button class="nav" data-target="privacy">Privacy</button>
+        <button class="nav" data-target="tools">Tools</button>
+        <button class="nav" data-target="advanced">Advanced</button>
+        <button class="nav" data-target="diagnostics">Diagnostics</button>
+      </nav>
+
+      <main class="content">
+        <section class="panel active" data-section="appearance">
+          <h2>Appearance</h2>
+          <p class="help">
+            Theme colours are applied through WhatsApp Web design tokens. If a
+            colour does not take effect after an update, add the rule in Custom
+            CSS below.
+          </p>
+
+          <label class="row switch">
+            <span>
+              <strong>Enable theming</strong>
+              <small>Apply the colours below to WhatsApp Web.</small>
+            </span>
+            <input type="checkbox" data-path="appearance.enabled" />
+          </label>
+
+          <div class="grid">
+            <label class="field">
+              <span>Primary</span>
+              <input type="color" data-path="appearance.primary" />
+            </label>
+            <label class="field">
+              <span>Secondary</span>
+              <input type="color" data-path="appearance.secondary" />
+            </label>
+            <label class="field">
+              <span>Background</span>
+              <input type="color" data-path="appearance.background" />
+            </label>
+            <label class="field">
+              <span>Outgoing bubble</span>
+              <input type="color" data-path="appearance.bubbleOut" />
+            </label>
+            <label class="field">
+              <span>Incoming bubble</span>
+              <input type="color" data-path="appearance.bubbleIn" />
+            </label>
+            <label class="field">
+              <span>Wallpaper URL</span>
+              <input type="text" data-path="appearance.wallpaper" placeholder="https://..." />
+            </label>
+          </div>
+
+          <label class="field range">
+            <span>Interface scale <output id="dpi-out">100%</output></span>
+            <input type="range" min="70" max="150" step="5" data-path="appearance.dpi" />
+          </label>
+          <label class="field">
+            <span>WhatsApp theme</span>
+            <select data-path="appearance.themeMode">
+              <option value="keep">Keep current</option>
+              <option value="system">Follow system</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+
+          <h3>Home screen</h3>
+          <label class="row switch">
+            <span><strong>Hide Channels</strong><small>Remove the Channels entry.</small></span>
+            <input type="checkbox" data-path="appearance.hideChannels" />
+          </label>
+          <label class="row switch">
+            <span><strong>Hide Status tab</strong><small>Remove the Status entry.</small></span>
+            <input type="checkbox" data-path="appearance.hideStatus" />
+          </label>
+          <label class="row switch">
+            <span><strong>Hide Archived</strong><small>Remove the Archived row.</small></span>
+            <input type="checkbox" data-path="appearance.hideArchived" />
+          </label>
+          <label class="row switch">
+            <span><strong>Hide Communities</strong><small>Remove the Communities entry.</small></span>
+            <input type="checkbox" data-path="appearance.hideCommunities" />
+          </label>
+          <label class="row switch">
+            <span><strong>Hide Meta AI</strong><small>Remove the Meta AI entry points.</small></span>
+            <input type="checkbox" data-path="appearance.hideMetaAi" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Hide Forwarded tag</strong>
+              <small>Remove the Forwarded label from message bubbles.</small>
+            </span>
+            <input type="checkbox" data-path="appearance.hideForwarded" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Hide channel recommendations</strong>
+              <small>Remove the recommended channels block in the Channels drawer.</small>
+            </span>
+            <input type="checkbox" data-path="appearance.hideChannelRecommendations" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Hide profile status ring</strong>
+              <small>Remove the status ring around profile photos.</small>
+            </span>
+            <input type="checkbox" data-path="appearance.hideProfileStatusRing" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Show name on home</strong>
+              <small>Show your name above the chat list.</small>
+            </span>
+            <input type="checkbox" data-path="appearance.showNameHome" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Show bio on home</strong>
+              <small>Show your About text above the chat list.</small>
+            </span>
+            <input type="checkbox" data-path="appearance.showBioHome" />
+          </label>
+
+          <h3>Chat list</h3>
+          <label class="row switch">
+            <span><strong>Online dot</strong><small>Show a green dot for online contacts.</small></span>
+            <input type="checkbox" data-path="appearance.onlineDot" />
+          </label>
+          <label class="row switch">
+            <span><strong>Online text</strong><small>Show the word online next to the name.</small></span>
+            <input type="checkbox" data-path="appearance.onlineText" />
+          </label>
+          <label class="row switch">
+            <span><strong>Online toast</strong><small>Show a toast when a contact comes online.</small></span>
+            <input type="checkbox" data-path="appearance.onlineToast" />
+          </label>
+          <label class="row switch">
+            <span><strong>Broadcast badge</strong><small>Mark broadcast chats in the chat list.</small></span>
+            <input type="checkbox" data-path="appearance.showBroadcastBadge" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Admin group badge</strong>
+              <small>Mark groups where you are an admin.</small>
+            </span>
+            <input type="checkbox" data-path="appearance.showAdminBadge" />
+          </label>
+          <label class="field">
+            <span>Chat filter</span>
+            <select data-path="appearance.chatFilter">
+              <option value="all">All chats</option>
+              <option value="unread">Unread only</option>
+              <option value="groups">Groups only</option>
+              <option value="contacts">Contacts only</option>
+            </select>
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Remove See more</strong>
+              <small>Automatically expand long messages.</small>
+            </span>
+            <input type="checkbox" data-path="appearance.removeSeeMore" />
+          </label>
+          <label class="row switch">
+            <span><strong>Floating button</strong><small>Show the quick panel on WhatsApp Web.</small></span>
+            <input type="checkbox" data-path="appearance.floatingButton" />
+          </label>
+
+          <h3>Custom CSS</h3>
+          <p class="help">Applied after the built in rules. Use it to fix selectors or add your own theme.</p>
+          <textarea id="custom-css" data-path="appearance.customCss" rows="10" spellcheck="false"></textarea>
+        </section>
+
+        <section class="panel" data-section="timestamps">
+          <h2>Timestamps</h2>
+          <p class="help">
+            Reformats the short time shown in message bubbles. Seconds are only
+            shown when WhatsApp exposes them in a title attribute.
+          </p>
+          <label class="row switch">
+            <span><strong>Enable</strong><small>Rewrite rendered message times.</small></span>
+            <input type="checkbox" data-path="timestamps.enabled" />
+          </label>
+          <label class="row switch">
+            <span><strong>24 hour format</strong><small>Turn off for 12 hour with AM/PM.</small></span>
+            <input type="checkbox" data-path="timestamps.format24h" />
+          </label>
+          <label class="row switch">
+            <span><strong>Show seconds</strong><small>Best effort, depends on the title attribute.</small></span>
+            <input type="checkbox" data-path="timestamps.seconds" />
+          </label>
+          <label class="field">
+            <span>Text next to time</span>
+            <input type="text" data-path="timestamps.extraText" maxlength="16" placeholder="e.g. WAE" />
+          </label>
+        </section>
+
+        <section class="panel" data-section="privacy">
+          <h2>Privacy</h2>
+          <p class="help">All of this runs locally in the page. Nothing is uploaded.</p>
+
+          <label class="row switch">
+            <span><strong>Start blurred</strong><small>Blur the app when WhatsApp Web loads.</small></span>
+            <input type="checkbox" data-path="privacy.blur" />
+          </label>
+          <label class="field range">
+            <span>Blur strength <output id="blur-out">12px</output></span>
+            <input type="range" min="0" max="40" step="1" data-path="privacy.blurAmount" />
+          </label>
+          <label class="row switch">
+            <span><strong>Lock on load</strong><small>Show the PIN overlay when WhatsApp Web loads.</small></span>
+            <input type="checkbox" data-path="privacy.lock" />
+          </label>
+
+          <h3>Lock PIN</h3>
+          <p class="help" id="pin-state">No PIN set.</p>
+          <div class="inline">
+            <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="New PIN" />
+            <button id="pin-save">Save PIN</button>
+            <button id="pin-clear" class="ghost">Clear</button>
+          </div>
+          <p class="help">
+            The PIN is stored as a salted SHA-256 hash in local storage. It is a
+            screen lock, not encryption.
+          </p>
+
+          <h3>Deep features</h3>
+          <p class="help">
+            These use the bundled wa-js layer and WhatsApp Web internals. They are
+            version sensitive and need the WhatsApp Web tab to reload after an
+            update.
+          </p>
+          <label class="row switch">
+            <span>
+              <strong>Ghost mode</strong>
+              <small>Blocks receipts, typing, presence and status views at once.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.ghostMode" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Hide read receipts</strong>
+              <small>Do not send the blue ticks, while the chat still reads locally.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.hideReadReceipts" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Read receipts only after reply</strong>
+              <small>
+                Hides the blue ticks when you open a chat, then sends them once
+                you reply in that chat. Works on its own.
+              </small>
+            </span>
+            <input type="checkbox" data-path="privacy.readReceiptOnReply" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Hide delivered receipts</strong>
+              <small>Do not send the second gray tick when a message reaches you. May delay some server actions.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.hideDelivered" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Hide status view</strong>
+              <small>Watch statuses without sending the read receipt.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.hideStatusView" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Hide view-once seen</strong>
+              <small>Do not send the played receipt when opening a view-once photo or video.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.hideOnceSeen" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Hide voice-note seen</strong>
+              <small>Do not send the played receipt when listening to a voice note.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.hideAudioSeen" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Hide typing and recording</strong>
+              <small>Do not send composing or recording chat states.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.hideTyping" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Freeze last seen</strong>
+              <small>Stop sending presence updates.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.freezeLastSeen" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Always online</strong>
+              <small>Keep availability refreshed and block the unavailable state.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.alwaysOnline" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Anti-disappearing messages</strong>
+              <small>Keep ephemeral messages beyond their timer. Best effort.</small>
+            </span>
+            <input type="checkbox" data-path="privacy.antiDisappearing" />
+          </label>
+
+          <h3>Per-contact privacy</h3>
+          <p class="help">
+            Override the deep privacy switches for a single contact. Use a phone
+            number or a full JID. LID contacts may need the full ...@lid JID.
+          </p>
+          <div class="inline">
+            <input
+              id="contact-input"
+              type="text"
+              placeholder="60123456789 or 60123456789@s.whatsapp.net"
+            />
+            <button id="contact-add">Add contact</button>
+          </div>
+          <div id="contact-list" class="revoked">
+            <p class="help">No per-contact overrides yet.</p>
+          </div>
+        </section>
+
+        <section class="panel" data-section="tools">
+          <h2>Tools</h2>
+          <label class="row switch">
+            <span><strong>Copy selected text</strong><small>Alt+C on WhatsApp Web.</small></span>
+            <input type="checkbox" data-path="tools.copySelected" />
+          </label>
+          <label class="row switch">
+            <span><strong>Translate selected text</strong><small>Alt+T opens Google Translate.</small></span>
+            <input type="checkbox" data-path="tools.translateSelected" />
+          </label>
+          <label class="field">
+            <span>Translate to</span>
+            <select data-path="tools.translateTarget" id="translate-target"></select>
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Anti-revoke</strong>
+              <small>Keep the text of deleted messages and show a toast. Needs wa-js.</small>
+            </span>
+            <input type="checkbox" data-path="tools.antiRevoke" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Anti-revoke statuses</strong>
+              <small>Keep the caption or text of a deleted status and show a toast.</small>
+            </span>
+            <input type="checkbox" data-path="tools.antiRevokeStatus" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Remove forward limit</strong>
+              <small>Allow forwarding to more than the default number of chats.</small>
+            </span>
+            <input type="checkbox" data-path="tools.removeForwardLimit" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Remove pinned chat limit</strong>
+              <small>Allow more than the default number of pinned chats.</small>
+            </span>
+            <input type="checkbox" data-path="tools.removePinLimit" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Confirm before sending sticker</strong>
+              <small>Ask before a sticker from the picker is sent.</small>
+            </span>
+            <input type="checkbox" data-path="tools.confirmSticker" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Toast when message is viewed</strong>
+              <small>Show a toast when a message you sent gets a read receipt.</small>
+            </span>
+            <input type="checkbox" data-path="tools.toastViewedMessage" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Toast when status is viewed</strong>
+              <small>Show a toast when someone views your status.</small>
+            </span>
+            <input type="checkbox" data-path="tools.toastViewedStatus" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Stamp copied messages</strong>
+              <small>Prepend the author and time when copying message text.</small>
+            </span>
+            <input type="checkbox" data-path="tools.stampCopied" />
+          </label>
+          <label class="field">
+            <span>Audio speed</span>
+            <select data-path="tools.audioSpeed">
+              <option value="1">1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+              <option value="2.5">2.5x</option>
+              <option value="3">3x</option>
+            </select>
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Double-click to react</strong>
+              <small>Double-click a message to send the reaction emoji below.</small>
+            </span>
+            <input type="checkbox" data-path="tools.doubleClickReact" />
+          </label>
+          <label class="field">
+            <span>Reaction emoji</span>
+            <input type="text" data-path="tools.doubleClickEmoji" maxlength="8" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Edited message history</strong>
+              <small>Show the previous text under an edited message.</small>
+            </span>
+            <input type="checkbox" data-path="tools.editHistory" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Enable media downloads</strong>
+              <small>Adds a Save button to view-once media and allows status download.</small>
+            </span>
+            <input type="checkbox" data-path="tools.mediaDownload" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Auto-download view-once</strong>
+              <small>
+                Save and store new view-once media automatically. The sender
+                still does not see that you opened it.
+              </small>
+            </span>
+            <input type="checkbox" data-path="tools.autoDownloadViewOnce" />
+          </label>
+          <label class="field">
+            <span>Stored view-once cap (MB)</span>
+            <input type="number" min="0" max="4096" step="10" data-path="tools.mediaStoreLimitMB" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Clear stored view-once on startup</strong>
+              <small>Remove saved copies every time WhatsApp Web loads.</small>
+            </span>
+            <input type="checkbox" data-path="tools.clearMediaOnStart" />
+          </label>
+          <h3>Stored view-once</h3>
+          <p class="help">
+            Copies saved for View again. They live in the WhatsApp Web origin and
+            survive reloads.
+          </p>
+          <p class="help" id="media-summary">0 copies, 0 B.</p>
+          <div id="media-list" class="revoked">
+            <p class="help">No stored copies yet.</p>
+          </div>
+          <div class="inline">
+            <button id="media-refresh">Refresh</button>
+            <button id="media-clear" class="danger">Clear all</button>
+          </div>
+
+          <h3>Recovered messages</h3>
+          <p class="help">Deleted messages captured by anti-revoke. Stored locally, capped at 500.</p>
+          <div id="revoked-list" class="revoked">
+            <p class="help">No recovered messages yet.</p>
+          </div>
+          <div class="inline">
+            <button id="revoked-refresh">Refresh</button>
+            <button id="revoked-clear" class="danger">Clear history</button>
+          </div>
+
+          <h3>Edited messages</h3>
+          <p class="help">Previous text captured before a message was edited. Stored locally, capped at 500.</p>
+          <div id="edits-list" class="revoked">
+            <p class="help">No edits recorded yet.</p>
+          </div>
+          <div class="inline">
+            <button id="edits-refresh">Refresh</button>
+            <button id="edits-clear" class="danger">Clear history</button>
+          </div>
+
+          <h3>Keyboard shortcuts</h3>
+          <ul class="keys">
+            <li><kbd>Alt</kbd> + <kbd>X</kbd> toggle blur</li>
+            <li><kbd>Alt</kbd> + <kbd>L</kbd> toggle lock</li>
+            <li><kbd>Alt</kbd> + <kbd>R</kbd> recovered messages</li>
+            <li><kbd>Alt</kbd> + <kbd>C</kbd> copy selection</li>
+            <li><kbd>Alt</kbd> + <kbd>T</kbd> translate selection</li>
+          </ul>
+        </section>
+
+        <section class="panel" data-section="advanced">
+          <h2>Advanced</h2>
+          <label class="row switch">
+            <span><strong>Enable MAIN world bridge</strong><small>Required for future deep features.</small></span>
+            <input type="checkbox" data-path="advanced.bridge" />
+          </label>
+          <label class="row switch">
+            <span>
+              <strong>Enable deep patches</strong>
+              <small>Allow wa-js to apply read receipt, status, typing and presence patches.</small>
+            </span>
+            <input type="checkbox" data-path="advanced.waJs" />
+          </label>
+          <label class="row switch">
+            <span><strong>Debug logging</strong><small>Print bridge and feature logs to the console.</small></span>
+            <input type="checkbox" data-path="advanced.debug" />
+          </label>
+
+          <h3>Profile</h3>
+          <div class="inline">
+            <button id="export">Export settings</button>
+            <button id="import-btn" class="ghost">Import settings</button>
+            <input id="import-file" type="file" accept="application/json" hidden />
+            <button id="reset" class="danger">Reset to defaults</button>
+          </div>
+          <p class="help">
+            Settings are stored in <code>chrome.storage.sync</code>. Custom CSS is
+            kept in local storage because it can exceed the sync item quota.
+            Import and export use a plain JSON file.
+          </p>
+        </section>
+
+        <section class="panel" data-section="diagnostics">
+          <h2>Diagnostics</h2>
+          <div class="inline">
+            <button id="refresh-diag">Refresh</button>
+            <button id="copy-diag">Copy report</button>
+            <button id="open-wa" class="primary">Open WhatsApp Web</button>
+          </div>
+          <p class="help" id="diag-state">Open WhatsApp Web to collect live diagnostics.</p>
+          <div id="diag-health" class="revoked"></div>
+          <pre id="diag-out" class="diag"></pre>
+        </section>
+
+        <footer class="foot">
+          <p>
+            Unofficial project, not affiliated with WhatsApp or Meta. Use at your
+            own risk. Licensed GPL-3.0, matching the WaEnhancer Android module.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/storage.js"></script>
+    <script src="../shared/utils.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

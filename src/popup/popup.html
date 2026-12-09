@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WaEnhancer Web</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="logo">W</div>
+      <div class="titles">
+        <strong>WaEnhancer</strong>
+        <span id="status" class="status">Checking...</span>
+      </div>
+    </header>
+
+    <div class="list">
+      <label class="row">
+        <span>Theme colours</span>
+        <input type="checkbox" data-path="appearance.enabled" />
+      </label>
+      <label class="row">
+        <span>Blur screen</span>
+        <input type="checkbox" data-path="privacy.blur" />
+      </label>
+      <label class="row">
+        <span>Ghost mode</span>
+        <input type="checkbox" data-path="privacy.ghostMode" />
+      </label>
+      <label class="row">
+        <span>Hide blue ticks</span>
+        <input type="checkbox" data-path="privacy.hideReadReceipts" />
+      </label>
+      <label class="row">
+        <span>Hide status view</span>
+        <input type="checkbox" data-path="privacy.hideStatusView" />
+      </label>
+      <label class="row">
+        <span>Anti-revoke</span>
+        <input type="checkbox" data-path="tools.antiRevoke" />
+      </label>
+      <label class="row">
+        <span>Anti-disappearing</span>
+        <input type="checkbox" data-path="privacy.antiDisappearing" />
+      </label>
+      <label class="row">
+        <span>Hide Channels</span>
+        <input type="checkbox" data-path="appearance.hideChannels" />
+      </label>
+      <label class="row">
+        <span>Hide Status tab</span>
+        <input type="checkbox" data-path="appearance.hideStatus" />
+      </label>
+      <label class="row">
+        <span>Hide Archived</span>
+        <input type="checkbox" data-path="appearance.hideArchived" />
+      </label>
+      <label class="row">
+        <span>Reformat timestamps</span>
+        <input type="checkbox" data-path="timestamps.enabled" />
+      </label>
+      <label class="row">
+        <span>Floating button</span>
+        <input type="checkbox" data-path="appearance.floatingButton" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="lock">Lock now</button>
+      <button id="open-wa" class="primary">Open WhatsApp Web</button>
+      <button id="recovered" class="ghost">Recovered messages</button>
+      <button id="settings" class="ghost">Settings</button>
+    </div>
+
+    <p class="foot"><span id="build">v0.17.0</span> · Unofficial. Not affiliated with WhatsApp or Meta.</p>
+
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

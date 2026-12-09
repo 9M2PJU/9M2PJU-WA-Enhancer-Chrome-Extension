@@ -1,0 +1,13 @@
+{
+  "name": "waenhancer-web",
+  "version": "0.17.1",
+  "private": true,
+  "description": "Chrome extension port of the WaEnhancer Android module for WhatsApp Web",
+  "license": "GPL-3.0",
+  "scripts": {
+    "lint": "node scripts/lint.js",
+    "test": "node test/load-test.js",
+    "test:live": "node test/live-smoke.js",
+    "package": "node scripts/package.js"
+  }
+}
